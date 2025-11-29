@@ -1,0 +1,22 @@
+{% extends 'forum/forum_base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+    <div class="row mt-2">
+        <div class="col-12">
+            <form action="{% url 'post:add_post' %}" method="post">
+                {% csrf_token %}
+                {% comment %}{{ form.title|as_crispy_field }}
+                {{ form.post_cate|as_crispy_field }}{% endcomment %}
+
+                {{ form|crispy }}
+                {{ form.media }}
+{#                {{ form.content }}#}
+                <div class="form-row">
+                    <input type="submit" class="btn btn-primary">
+                    <input type="reset" class="btn btn-danger">
+                </div>
+            </form>
+        </div>
+    </div>
+
+{% endblock %}

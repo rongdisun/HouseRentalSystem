@@ -1,0 +1,19 @@
+{% load post_tags %}
+<div class="card" style="">
+    <div class="card-header text-center h4">
+        发帖前十名的成员
+    </div>
+    <ul class="list-group list-group-flush">
+        {% top_author_post as top_authors  %}
+        {% for author in top_authors %}
+            <li class="list-group-item d-flex justify-content-between">
+                <span>
+                    {{ author.author }}
+                </span>
+                <span>
+                    {{ author.top_post_user }}
+                </span>
+            </li>
+        {% endfor %}
+    </ul>
+</div>

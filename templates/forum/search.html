@@ -1,0 +1,49 @@
+{% extends 'forum/forum_base.html' %}
+{% block index_page_head %}
+    <div class="container">
+        <div class="row mt-4 d-flex justify-content-center">
+            <h4>包含
+                <span class="text-danger">{{ search }}</span>
+                的搜索结果帖子共有
+                <span class="text-danger">{{ object_list.count }}</span>
+                个
+            </h4>
+
+        </div>
+
+    </div>
+{% endblock %}
+{% block content %}
+    <div class="row mt-3">
+        <div class="col-12">
+            {% for object in object_list %}
+                <div class="row mb-1">
+                    <div class="col-12">
+                        <a class="h5 text-decoration-none" href="{% url 'post:detail' object.pk %}">
+                            {{ object.title }}
+                        </a>
+                        <span>{{ object.content|truncatechars:30|safe }}</span>
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <i class="fa fa-clock-o" aria-hidden="true"></i> {{ object.add_time }} |
+                                <i class="fa fa-eye" aria-hidden="true"></i> {{ object.views }} |
+                                <i class="fa fa-thumbs-up" aria-hidden="true"></i> {{ object.thumb_up }} |
+                                <i class="fa fa-thumbs-down" aria-hidden="true"></i>{{ object.thumb_down }} |
+                            </div>
+                            <div>
+                                作者：
+                                <a href="{% url 'post:author_detail' %}?author={{ object.author.pk }}" class="text-decoration-none" type="button">
+                                    {{ object.author }}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+            {% endfor %}
+        </div>
+
+    </div>
+
+
+{% endblock %}

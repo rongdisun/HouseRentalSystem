@@ -1,0 +1,62 @@
+{% extends 'forum/forum_base.html' %}
+{% block content %}
+    <div class="row mt-5">
+        <div class="col-9">
+            {% for object in object_list %}
+                <div class="row mb-1">
+                    <div class="col-12">
+                        <a class="h5 text-decoration-none" href="{% url 'post:detail' object.pk %}">
+                            {{ object.title }}
+                        </a>
+                        <p>{{ object.content|truncatechars:200 }}</p>
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <i class="fa fa-clock-o" aria-hidden="true"></i> {{ object.add_time }} |
+                                <i class="fa fa-eye" aria-hidden="true"></i> {{ object.views }} |
+                                <i class="fa fa-thumbs-up" aria-hidden="true"></i> {{ object.thumb_up }} |
+                                <i class="fa fa-thumbs-down" aria-hidden="true"></i>{{ object.thumb_down }} |
+                            </div>
+                            <div>
+                                作者：{{ object.author }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+            {% endfor %}
+        </div>
+        <div class="col-3">
+            <div class="card ">
+                <div class="card-body">
+                    <div class="card-text text-center">
+                        <img class="rounded-circle img-fluid text-center"
+                             src="{{ author.user_profile.avatar.url }}"
+                             alt="" width="144px" height="144px">
+                    </div>
+                    <div class="card-text text-center h4 mt-1">
+                        {{ author.username }}
+                    </div>
+                    <div class="card-text text-center mt-2">
+                        发帖数（{{ author_post_counts }}）| 粉丝数（{{ follow_counts }}）
+                    </div>
+                    <div class="card-text text-center mt-2">
+                        {% if is_follow %}
+                            <a class="btn btn-secondary btn-sm"
+                               href="{% url 'post:user_author_view_follow' author.userid %}">已关注</a>
+
+                        {% else %}
+                            <a class="btn btn-primary btn-sm"
+                               href="{% url 'post:user_author_view_follow' author.userid %}">去关注</a>
+                        {% endif %}
+                    </div>
+
+                </div>
+                <div class="card-footer text-center">
+                    作者信息
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+{% endblock %}

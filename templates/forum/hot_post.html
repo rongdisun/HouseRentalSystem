@@ -1,0 +1,39 @@
+{% extends 'forum/forum_base.html' %}
+
+{% block content %}
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="alert alert-primary h3 text-center" role="alert">
+                浏览量排名前10的帖子
+            </div>
+        </div>
+    </div>
+    <div class="row mt-5">
+        <div class="col-12">
+            {% for object in object_list %}
+                <div class="row">
+                    <div class="col-12">
+                        <a class="h5 text-decoration-none" href="{% url 'post:detail' object.pk %}">
+                            {{ object.title }}
+                        </a>
+                        <span>{{ object.content|truncatechars:30|safe }}</span>
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <i class="fa fa-clock-o" aria-hidden="true"></i> {{ object.add_time }} |
+                                <i class="fa fa-eye" aria-hidden="true"></i> {{ object.views }} |
+                                <i class="fa fa-thumbs-up" aria-hidden="true"></i> {{ object.thumb_up }} |
+                                <i class="fa fa-thumbs-down" aria-hidden="true"></i>{{ object.thumb_down }} |
+                            </div>
+                            <div>
+                                作者：{{ object.author }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr >
+            {% endfor %}
+        </div>
+    </div>
+
+
+{% endblock %}
